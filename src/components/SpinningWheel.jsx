@@ -64,9 +64,7 @@ function drawWheel(ctx, size, participants, rotation) {
       ctx.shadowBlur = 4;
       ctx.fillStyle = '#FFFFFF';
 
-      const displayName =
-        p.name.length > 18 ? p.name.slice(0, 16) + '\u2026' : p.name;
-      ctx.fillText(displayName, 0, 0);
+      ctx.fillText(String(p._number), 0, 0);
       ctx.restore();
     }
   });
@@ -103,7 +101,9 @@ export default function SpinningWheel({ participants }) {
   const rafRef = useRef(null);
   const [canvasSize, setCanvasSize] = useState(480);
 
-  const attending = participants.filter((p) => p.attending);
+  const attending = participants
+    .map((p, i) => ({ ...p, _number: i + 1 }))
+    .filter((p) => p.attending);
 
   useEffect(() => {
     function handleResize() {
