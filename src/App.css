@@ -159,6 +159,30 @@
   margin-top: 8px;
 }
 
+/* ===== ADD PARTICIPANT ===== */
+.add-participant {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.add-participant-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--charcoal-light);
+  border-radius: 8px;
+  background: var(--charcoal-dark);
+  color: var(--white);
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.add-participant-input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.2);
+}
+
 /* ===== TABLE ===== */
 .table-wrapper {
   overflow-x: auto;

@@ -24,6 +24,13 @@ export default function App() {
     setParticipants([]);
   }, []);
 
+  const handleAddParticipant = useCallback((name) => {
+    setParticipants((prev) => [
+      ...prev,
+      { name, rsvpDate: '', attending: true, weight: 1 },
+    ]);
+  }, []);
+
   const attending = participants.filter((p) => p.attending);
 
   return (
@@ -40,6 +47,7 @@ export default function App() {
             onCSVData={handleCSVData}
             onUpdateParticipant={updateParticipant}
             onClearParticipants={clearParticipants}
+            onAddParticipant={handleAddParticipant}
           />
         ) : (
           <SpinningWheel participants={participants} />

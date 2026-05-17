@@ -6,9 +6,11 @@ export default function AdminPanel({
   onCSVData,
   onUpdateParticipant,
   onClearParticipants,
+  onAddParticipant,
 }) {
   const [fileName, setFileName] = useState('');
   const [parseError, setParseError] = useState('');
+  const [newName, setNewName] = useState('');
   const fileInputRef = useRef(null);
 
   function handleFileUpload(e) {
@@ -47,6 +49,14 @@ export default function AdminPanel({
 
     reader.onerror = () => setParseError('Failed to read file.');
     reader.readAsText(file);
+  }
+
+  function handleAdd() {
+    const trimmed = newName.trim();
+    if (trimmed) {
+      onAddParticipant(trimmed);
+      setNewName('');
+    }
   }
 
   function handleClear() {
@@ -108,6 +118,20 @@ export default function AdminPanel({
             Toggle attendance and adjust weights (higher weight = higher chance
             of winning)
           </p>
+
+          <div className="add-participant">
+            <input
+              type="text"
+              placeholder="Participant name..."
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
+              className="add-participant-input"
+            />
+            <button className="btn btn-primary" onClick={handleAdd}>
+              Add Participant
+            </button>
+          </div>
 
           <div className="table-wrapper">
             <table className="participants-table">
